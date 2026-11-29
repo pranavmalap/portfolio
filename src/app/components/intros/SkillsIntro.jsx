@@ -33,15 +33,15 @@ export default function SkillsIntro({ onComplete }) {
   return (
     <div
       ref={containerRef}
-      className="h-dvh bg-[var(--theme-primary)] flex flex-col items-center justify-center space-y-3 px-6 text-center sm:space-y-4"
+      className="hero-glow h-dvh bg-[var(--theme-primary)] flex flex-col items-center justify-center space-y-3 px-6 text-center sm:space-y-4"
     >
-      <div className="intro-line text-4xl text-white font-bold sm:text-5xl md:text-6xl lg:text-7xl">
+      <div className="intro-line font-heading text-4xl font-black tracking-tight sm:text-5xl md:text-6xl lg:text-7xl text-[var(--text-secondary)]">
         A Toolkit
       </div>
-      <div className="intro-line text-4xl text-white font-bold sm:text-5xl md:text-6xl lg:text-7xl">
+      <div className="intro-line font-heading text-4xl font-black tracking-tight sm:text-5xl md:text-6xl lg:text-7xl text-white">
         Built Through Real Projects
       </div>
-      <div className="intro-line text-4xl text-[var(--accent)] font-bold sm:text-5xl md:text-6xl lg:text-7xl">
+      <div className="intro-line font-heading text-4xl font-black tracking-tight sm:text-5xl md:text-6xl lg:text-7xl glow-cyan">
         Here&apos;s What I Bring
       </div>
     </div>

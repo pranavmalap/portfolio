@@ -47,7 +47,7 @@ export default function ContactPage() {
               <div className="card flex items-center gap-4 p-5">
                 <FontAwesomeIcon
                   icon={faEnvelope}
-                  className="h-5 w-5 shrink-0 text-[var(--accent)]"
+                  className="h-5 w-5 shrink-0 text-[var(--accent-text)]"
                 />
                 <a
                   href={`mailto:${profile.email}`}
@@ -59,7 +59,7 @@ export default function ContactPage() {
               <div className="card flex items-center gap-4 p-5">
                 <FontAwesomeIcon
                   icon={faPhone}
-                  className="h-5 w-5 shrink-0 text-[var(--accent)]"
+                  className="h-5 w-5 shrink-0 text-[var(--accent-text)]"
                 />
                 <a href={`tel:${profile.phone}`} className="min-w-0 break-words text-sm text-white">
                   {profile.phone}
@@ -68,7 +68,7 @@ export default function ContactPage() {
               <div className="card flex items-center gap-4 p-5">
                 <FontAwesomeIcon
                   icon={faLocationDot}
-                  className="h-5 w-5 shrink-0 text-[var(--accent)]"
+                  className="h-5 w-5 shrink-0 text-[var(--accent-text)]"
                 />
                 <span className="min-w-0 break-words text-sm text-white">
                   {profile.location}
@@ -106,7 +106,7 @@ export default function ContactPage() {
                   name="name"
                   value={form.name}
                   onChange={handleChange}
-                  className="mt-1 w-full rounded-lg bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                  className="mt-1 w-full rounded-lg bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[var(--cyan)]"
                 />
               </div>
               <div>
@@ -119,7 +119,7 @@ export default function ContactPage() {
                   name="email"
                   value={form.email}
                   onChange={handleChange}
-                  className="mt-1 w-full rounded-lg bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                  className="mt-1 w-full rounded-lg bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[var(--cyan)]"
                 />
               </div>
               <div>
@@ -132,7 +132,7 @@ export default function ContactPage() {
                   rows={4}
                   value={form.message}
                   onChange={handleChange}
-                  className="mt-1 w-full rounded-lg bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                  className="mt-1 w-full rounded-lg bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[var(--cyan)]"
                 />
               </div>
               <button type="submit" className="btn-primary w-full justify-center">

@@ -1,20 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  /* Core palette — professional German-tech style */
-  --bg-primary: #0b0f19;
-  --bg-secondary: #111827;
-  --accent: #4f46e5;
-  --accent-hover: #6366f1;
-  --highlight: #22c55e;
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --border-subtle: rgba(255, 255, 255, 0.08);
+  /* ── Brand palette ─────────────────────────────── */
+  --jet: #050505;            /* jet black */
+  --amethyst: #3b0a6b;       /* royal amethyst */
+  --amethyst-mid: #6a1fb0;   /* brighter step used only inside glows */
+  --amethyst-text: #b794f6;  /* readable amethyst tint for text on black */
+  --cyan: #00e5ff;           /* electric cyan — use sparingly */
+
+  --glow-amethyst: 0 0 18px rgba(106, 31, 176, 0.75), 0 0 48px rgba(59, 10, 107, 0.9);
+  --glow-cyan: 0 0 10px rgba(0, 229, 255, 0.8), 0 0 32px rgba(0, 229, 255, 0.35);
+
+  /* ── Semantic tokens (used across all pages) ───── */
+  --bg-primary: var(--jet);
+  --bg-secondary: #0b0811;
+  --accent: var(--amethyst);
+  --accent-hover: #4e1190;
+  --accent-text: var(--amethyst-text);
+  --highlight: var(--cyan);
+  --text-primary: #f5f3f7;
+  --text-secondary: #a19aab;
+  --border-subtle: rgba(255, 255, 255, 0.07);
 
   /* legacy aliases so any older references keep working */
   --theme-primary: var(--bg-primary);
   --theme-secondary: var(--bg-secondary);
-  --theme-neon: var(--accent);
+  --theme-neon: var(--cyan);
 }
 
 html {
@@ -28,6 +39,17 @@ body {
   font-family: var(--font-inter), system-ui, sans-serif;
   overflow-x: hidden;
   max-width: 100vw;
+}
+
+/* faint film grain so the black never looks flat */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 img,
@@ -52,65 +74,112 @@ h4,
   padding-right: 1.5rem;
 }
 
+/* ── Glow utilities ─────────────────────────────── */
+.glow-cyan {
+  color: var(--cyan);
+  text-shadow: var(--glow-cyan);
+}
+.glow-amethyst {
+  color: var(--amethyst-text);
+  text-shadow: var(--glow-amethyst);
+}
+.glow-box-amethyst {
+  box-shadow: 0 0 0 1px rgba(183, 148, 246, 0.18), 0 0 40px rgba(59, 10, 107, 0.65);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #ffffff 0%, #d9c6ff 45%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 26px rgba(59, 10, 107, 0.9));
+}
+
+.hero-glow {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 38%, rgba(59, 10, 107, 0.55) 0%, rgba(5, 5, 5, 0) 70%),
+    radial-gradient(circle at 80% 85%, rgba(0, 229, 255, 0.07) 0%, rgba(5, 5, 5, 0) 40%);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%);
+}
+
+/* ── Buttons ────────────────────────────────────── */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--accent);
+  background: var(--amethyst);
   color: #fff;
-  padding: 0.75rem 1.75rem;
-  border-radius: 0.5rem;
+  padding: 0.8rem 1.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(183, 148, 246, 0.35);
   font-weight: 600;
   font-size: 0.95rem;
-  transition: background 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 0 28px rgba(59, 10, 107, 0.9);
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
 .btn-primary:hover {
-  background: var(--accent-hover);
-  transform: translateY(-1px);
+  border-color: var(--cyan);
+  box-shadow: 0 0 28px rgba(59, 10, 107, 1), 0 0 18px rgba(0, 229, 255, 0.45);
+  transform: translateY(-2px);
 }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.02);
   color: var(--text-primary);
-  padding: 0.75rem 1.75rem;
-  border-radius: 0.5rem;
+  padding: 0.8rem 1.75rem;
+  border-radius: 999px;
   font-weight: 600;
   font-size: 0.95rem;
   border: 1px solid var(--border-subtle);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 .btn-secondary:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
+  border-color: rgba(0, 229, 255, 0.6);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.2);
+  transform: translateY(-2px);
 }
 
+/* ── Cards ──────────────────────────────────────── */
 .card {
-  background: var(--bg-secondary);
+  position: relative;
+  background: linear-gradient(160deg, rgba(59, 10, 107, 0.14) 0%, rgba(11, 8, 17, 0.9) 45%);
   border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
+  border-radius: 1.25rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card-hover:hover {
+  border-color: rgba(0, 229, 255, 0.35);
+  box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.08), 0 20px 60px -20px rgba(59, 10, 107, 0.9);
 }
 
-.gradient-text {
-  background: linear-gradient(90deg, #ffffff 0%, #a5b4fc 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* small mono "timestamp" labels used for the 60-second story */
+.stamp {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.55);
 }
 
-.hero-glow {
-  background: radial-gradient(
-    circle at 30% 20%,
-    rgba(79, 70, 229, 0.25) 0%,
-    rgba(11, 15, 25, 0) 60%
-  );
+/* ── Marquee ────────────────────────────────────── */
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
 ::selection {
-  background: var(--accent);
-  color: #fff;
+  background: var(--cyan);
+  color: var(--jet);
 }
 
 ::-webkit-scrollbar {
@@ -120,7 +189,13 @@ h4,
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--bg-secondary);
+  background: var(--amethyst);
   border-radius: 999px;
   border: 2px solid var(--bg-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

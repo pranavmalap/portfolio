@@ -42,7 +42,7 @@ export default function ServicesIntro({ onComplete }) {
       <div className="intro-line text-4xl text-white font-bold sm:text-5xl md:text-6xl lg:text-7xl">
         I&rsquo;ve got the skills.
       </div>
-      <div className="intro-line text-4xl text-[var(--accent)] font-bold sm:text-5xl md:text-6xl lg:text-7xl">
+      <div className="intro-line text-4xl text-[var(--accent-text)] font-bold sm:text-5xl md:text-6xl lg:text-7xl">
         Let&rsquo;s make it happen.
       </div>
     </div>

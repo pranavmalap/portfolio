@@ -27,7 +27,7 @@ export default function ProjectsPage() {
             Real projects built during my internship and on my own time —
             spanning Laravel, Next.js, and the MERN stack.
           </p>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
             {projects.map((project) => (
               <ProjectCard key={project.title} project={project} />
             ))}

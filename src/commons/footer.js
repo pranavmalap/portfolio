@@ -21,7 +21,7 @@ export default function Footer() {
         <div>
           <p className="text-lg font-bold text-white">
             {profile.name}
-            <span className="text-[var(--accent)]">.</span>
+            <span className="text-[var(--accent-text)]">.</span>
           </p>
           <p className="mt-3 max-w-xs text-sm text-[var(--text-secondary)]">
             {profile.tagline}

@@ -15,6 +15,7 @@ export interface Project {
   link?: string;
   github?: string;
   featured?: boolean;
+  ongoing?: boolean;
 }
 
 export interface Experience {
@@ -44,7 +45,7 @@ export interface Language {
 
 export const profile = {
   name: "Pranav Malap",
-  role: "Frontend Developer / AI Enthusiast",
+  role: " Developer / AI Enthusiast",
   tagline:
     "Building impactful software through innovation, clean code, and continuous learning.",
   location: "Chemnitz, Germany",
@@ -99,6 +100,14 @@ export const experience: Experience[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    title: "Iris Mind — Computer Vision Eye Tracker",
+    description:
+      "Ongoing computer vision project: an eye tracker that follows iris and pupil movement to reveal which line of text a reader focuses on most, and how they react while reading.",
+    stack: ["Computer Vision", "Eye Tracking", "Iris & Pupil Detection"],
+    featured: true,
+    ongoing: true,
+  },
   {
     title: "Innosteelix — Company Website",
     description:
@@ -156,5 +165,5 @@ export const activities: Activity[] = [
 
 export const languages: Language[] = [
   { name: "English", level: "B2" },
-  { name: "German", level: "A2" },
+  { name: "German", level: "B1 (still learning)" },
 ];

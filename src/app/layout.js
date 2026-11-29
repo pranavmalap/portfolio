@@ -15,13 +15,13 @@ const inter = Inter({
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800", "900"],
   variable: "--font-poppins",
   display: "swap",
 });
 
 export const metadata = {
-  title: "Pranav Malap — Frontend Developer / AI Enthusiast",
+  title: "Pranav Malap — Developer / AI Enthusiast",
   description:
     "Portfolio of Pranav Malap, a developer based in Chemnitz, Germany, pursuing an M.Sc. in Web Engineering at TU Chemnitz",
 };

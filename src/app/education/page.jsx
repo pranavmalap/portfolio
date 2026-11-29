@@ -32,7 +32,7 @@ export default function EducationPage() {
                 <p className="font-heading text-lg font-semibold text-white">
                   {item.degree}
                 </p>
-                <p className="mt-1 text-[var(--accent)]">{item.institution}</p>
+                <p className="mt-1 text-[var(--accent-text)]">{item.institution}</p>
                 <p className="mt-1 text-sm text-[var(--text-secondary)]">
                   {item.period}
                 </p>
@@ -49,7 +49,7 @@ export default function EducationPage() {
                 <p className="font-heading text-lg font-semibold text-white">
                   {activity.role}
                 </p>
-                <p className="mt-1 text-[var(--accent)]">{activity.org}</p>
+                <p className="mt-1 text-[var(--accent-text)]">{activity.org}</p>
                 <ul className="mt-3 list-inside list-disc space-y-1 text-sm text-[var(--text-secondary)]">
                   {activity.bullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>

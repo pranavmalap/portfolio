@@ -45,7 +45,7 @@ export default function Navbar() {
             onClick={closeMenu}
             className="text-lg font-bold tracking-tight text-white"
           >
-            Pranav<span className="text-[var(--accent)]">.</span>
+            Pranav<span className="text-[var(--accent-text)]">.</span>
           </Link>
 
           <div className="hidden items-center gap-7 text-sm font-medium md:flex">
@@ -57,7 +57,7 @@ export default function Navbar() {
                   href={link.href}
                   className={`relative pb-1 transition-colors hover:text-white ${
                     active
-                      ? "text-white after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-[var(--accent)]"
+                      ? "text-white after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-[var(--cyan)] after:shadow-[0_0_10px_var(--cyan)]"
                       : "text-[var(--text-secondary)]"
                   }`}
                 >
@@ -71,7 +71,7 @@ export default function Navbar() {
             <a
               href={profile.resumeUrl}
               download
-              className="flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] px-4 py-2 text-sm font-medium text-white transition-colors hover:border-[var(--accent)]"
+              className="flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] px-4 py-2 text-sm font-medium text-white transition-colors hover:border-[var(--cyan)]"
             >
               Resume
               <FontAwesomeIcon icon={faFileArrowDown} className="h-3.5 w-3.5" />

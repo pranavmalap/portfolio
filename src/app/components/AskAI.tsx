@@ -111,7 +111,7 @@ export default function AskAI() {
           <button
             key={s}
             onClick={() => sendMessage(s)}
-            className="rounded-full border border-[var(--border-subtle)] px-3 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-white"
+            className="rounded-full border border-[var(--border-subtle)] px-3 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--cyan)] hover:text-white"
           >
             {s}
           </button>
@@ -129,7 +129,7 @@ export default function AskAI() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about Pranav's projects, skills, experience…"
-          className="flex-1 rounded-lg bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-white placeholder:text-[var(--text-secondary)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+          className="flex-1 rounded-lg bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-white placeholder:text-[var(--text-secondary)] focus:outline-none focus:ring-1 focus:ring-[var(--cyan)]"
         />
         <button
           type="submit"

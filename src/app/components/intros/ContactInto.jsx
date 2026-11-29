@@ -51,7 +51,7 @@ export default function ContactInto({ onComplete }) {
       <div className="intro-line text-4xl text-white font-bold sm:text-5xl md:text-6xl lg:text-7xl">
         Let&apos;s Talk
       </div>
-      <div className="intro-line text-4xl text-[var(--accent)] font-bold sm:text-5xl md:text-6xl lg:text-7xl">
+      <div className="intro-line text-4xl text-[var(--accent-text)] font-bold sm:text-5xl md:text-6xl lg:text-7xl">
         I&apos;d Love to Hear From You
       </div>
     </div>
