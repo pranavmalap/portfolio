@@ -1,55 +1,65 @@
 @import "tailwindcss";
 
+/*
+  Palette: deep charcoal, soft surfaces, warm yellow accent.
+  Old token names (--cyan, --amethyst, …) stay as aliases so the inner
+  pages pick up the same theme.
+*/
 :root {
-  /* ── Brand palette ─────────────────────────────── */
-  --jet: #050505;            /* jet black */
-  --amethyst: #3b0a6b;       /* royal amethyst */
-  --amethyst-mid: #6a1fb0;   /* brighter step used only inside glows */
-  --amethyst-text: #b794f6;  /* readable amethyst tint for text on black */
-  --cyan: #00e5ff;           /* electric cyan — use sparingly */
+  --bg: #0f1115;
+  --surface: #161a21;
+  --surface-2: #1d222b;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --faint: #5b616d;
+  --accent: #f5b83d;
+  --accent-hover: #ffc95c;
+  --terminal: #4ade80;
 
-  --glow-amethyst: 0 0 18px rgba(106, 31, 176, 0.75), 0 0 48px rgba(59, 10, 107, 0.9);
-  --glow-cyan: 0 0 10px rgba(0, 229, 255, 0.8), 0 0 32px rgba(0, 229, 255, 0.35);
+  /* semantic tokens */
+  --bg-primary: var(--bg);
+  --bg-secondary: var(--surface);
+  --accent-text: var(--accent);
+  --highlight: var(--accent);
+  --text-primary: var(--text);
+  --text-secondary: var(--muted);
+  --border-subtle: var(--border);
 
-  /* ── Semantic tokens (used across all pages) ───── */
-  --bg-primary: var(--jet);
-  --bg-secondary: #0b0811;
-  --accent: var(--amethyst);
-  --accent-hover: #4e1190;
-  --accent-text: var(--amethyst-text);
-  --highlight: var(--cyan);
-  --text-primary: #f5f3f7;
-  --text-secondary: #a19aab;
-  --border-subtle: rgba(255, 255, 255, 0.07);
+  /* legacy aliases */
+  --ink: var(--bg);
+  --ink-2: var(--surface);
+  --ink-3: var(--surface-2);
+  --paper: var(--text);
+  --line: var(--border);
+  --line-strong: var(--border-strong);
+  --signal: var(--accent);
+  --jet: var(--bg);
+  --amethyst: var(--surface-2);
+  --amethyst-mid: var(--surface-2);
+  --amethyst-text: var(--accent);
+  --cyan: var(--accent);
+  --theme-primary: var(--bg);
+  --theme-secondary: var(--surface);
+  --theme-neon: var(--accent);
+}
 
-  /* legacy aliases so any older references keep working */
-  --theme-primary: var(--bg-primary);
-  --theme-secondary: var(--bg-secondary);
-  --theme-neon: var(--cyan);
+/* clip (not hidden) so sticky elements keep working */
+html,
+body {
+  overflow-x: clip;
 }
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
 }
 
 body {
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-inter), system-ui, sans-serif;
-  overflow-x: hidden;
-  max-width: 100vw;
-}
-
-/* faint film grain so the black never looks flat */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 img,
@@ -63,139 +73,191 @@ h2,
 h3,
 h4,
 .font-heading {
-  font-family: var(--font-poppins), var(--font-inter), sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-mono,
+.mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .section-container {
-  max-width: 72rem;
+  width: 100%;
+  max-width: 76rem;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+@media (min-width: 640px) {
+  .section-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
 }
 
-/* ── Glow utilities ─────────────────────────────── */
-.glow-cyan {
-  color: var(--cyan);
-  text-shadow: var(--glow-cyan);
+.section-title {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 600;
+  text-align: center;
+  color: var(--accent);
+}
+.section-sub {
+  margin: 0.75rem auto 0;
+  max-width: 36rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* underline that slides in on hover */
+.link-line {
+  position: relative;
+  display: inline-block;
+}
+.link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s ease;
+}
+.link-line:hover::after,
+.link-line:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* blinking caret for the typed line */
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  background: var(--terminal);
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── Legacy helpers (inner pages still use them) ── */
+.glow-cyan,
+.gradient-text {
+  color: var(--accent);
 }
 .glow-amethyst {
-  color: var(--amethyst-text);
-  text-shadow: var(--glow-amethyst);
+  color: var(--accent);
 }
 .glow-box-amethyst {
-  box-shadow: 0 0 0 1px rgba(183, 148, 246, 0.18), 0 0 40px rgba(59, 10, 107, 0.65);
+  border: 1px solid var(--border);
 }
-
-.gradient-text {
-  background: linear-gradient(100deg, #ffffff 0%, #d9c6ff 45%, var(--cyan) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 26px rgba(59, 10, 107, 0.9));
-}
-
-.hero-glow {
-  background:
-    radial-gradient(ellipse 60% 50% at 50% 38%, rgba(59, 10, 107, 0.55) 0%, rgba(5, 5, 5, 0) 70%),
-    radial-gradient(circle at 80% 85%, rgba(0, 229, 255, 0.07) 0%, rgba(5, 5, 5, 0) 40%);
-}
-
+.hero-glow,
 .grid-bg {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%);
+  background: none;
+}
+.stamp,
+.label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
 }
 
 /* ── Buttons ────────────────────────────────────── */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--amethyst);
-  color: #fff;
-  padding: 0.8rem 1.75rem;
-  border-radius: 999px;
-  border: 1px solid rgba(183, 148, 246, 0.35);
-  font-weight: 600;
-  font-size: 0.95rem;
-  box-shadow: 0 0 28px rgba(59, 10, 107, 0.9);
-  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
-}
-.btn-primary:hover {
-  border-color: var(--cyan);
-  box-shadow: 0 0 28px rgba(59, 10, 107, 1), 0 0 18px rgba(0, 229, 255, 0.45);
-  transform: translateY(-2px);
-}
-
+.btn-primary,
 .btn-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.02);
-  color: var(--text-primary);
-  padding: 0.8rem 1.75rem;
-  border-radius: 999px;
+  padding: 0.7rem 1.5rem;
+  font-size: 0.925rem;
   font-weight: 600;
-  font-size: 0.95rem;
-  border: 1px solid var(--border-subtle);
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 0.6rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #15120a;
+  border: 1px solid var(--accent);
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
 }
 .btn-secondary:hover {
-  border-color: rgba(0, 229, 255, 0.6);
-  box-shadow: 0 0 16px rgba(0, 229, 255, 0.2);
-  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
 }
 
 /* ── Cards ──────────────────────────────────────── */
 .card {
   position: relative;
-  background: linear-gradient(160deg, rgba(59, 10, 107, 0.14) 0%, rgba(11, 8, 17, 0.9) 45%);
-  border: 1px solid var(--border-subtle);
-  border-radius: 1.25rem;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
 }
 .card-hover:hover {
-  border-color: rgba(0, 229, 255, 0.35);
-  box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.08), 0 20px 60px -20px rgba(59, 10, 107, 0.9);
+  border-color: rgba(245, 184, 61, 0.45);
+  transform: translateY(-3px);
 }
 
-/* small mono "timestamp" labels used for the 60-second story */
-.stamp {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--cyan);
-  text-shadow: 0 0 8px rgba(0, 229, 255, 0.55);
-}
-
-/* ── Marquee ────────────────────────────────────── */
-.marquee-mask {
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  color: #d1d5db;
 }
 
 ::selection {
-  background: var(--cyan);
-  color: var(--jet);
+  background: var(--accent);
+  color: #15120a;
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--amethyst);
+  background: var(--surface-2);
   border-radius: 999px;
-  border: 2px solid var(--bg-primary);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--faint);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .caret {
+    animation: none;
   }
 }

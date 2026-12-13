@@ -79,53 +79,71 @@ Rules:
 - Answer only using the facts above. Be concise, professional, and friendly.
 - If asked "why should I hire him", give a short, confident, honest pitch grounded in the facts above.
 - If asked anything unrelated to ${profile.name} (general knowledge, coding help unrelated to him, other people, etc.), politely decline and steer the conversation back, e.g. "I can only answer questions about Pranav's background and work — try asking about his projects, skills, or experience."
-- Never invent facts that aren't listed above.`;
+- Never invent facts that aren't listed above.
+- Reply in the language the user writes in (German or English).`;
 }
 
-function mockAnswer(message: string): string {
+function mockAnswer(message: string, lang: "de" | "en"): string {
   const m = message.toLowerCase();
+  const de = lang === "de";
 
   const isAboutPranav =
-    /pranav|project|tech|skill|stack|experience|intern|hire|education|degree|study|university|chemnitz|contact|reach|language|activit|rotaract/.test(
+    /pranav|project|projekt|tech|skill|stack|experience|erfahrung|intern|praktik|hire|einstell|education|ausbildung|studi|degree|abschluss|study|university|uni|contact|kontakt|reach|language|sprache|activit|rotaract|python|warum/.test(
       m
     );
 
   if (!isAboutPranav) {
-    return "I can only answer questions about Pranav's background, skills, and projects — try asking what he's built, what technologies he knows, or why you should hire him!";
+    return de
+      ? "Ich kann nur Fragen zu Pranavs Werdegang, Skills und Projekten beantworten — fragen Sie zum Beispiel, was er gebaut hat, welche Technologien er kennt oder warum Sie ihn einstellen sollten!"
+      : "I can only answer questions about Pranav's background, skills, and projects — try asking what he's built, what technologies he knows, or why you should hire him!";
   }
 
-  if (/project/.test(m)) {
+  if (/project|projekt/.test(m)) {
     const list = projects
-      .map((p) => `• ${p.title} — ${p.stack.join(", ")}`)
+      .map((p) => `• ${(de && p.title_de) || p.title} — ${((de && p.stack_de) || p.stack).join(", ")}`)
       .join("\n");
-    return `Pranav has built several real-world projects:\n${list}\n\nAsk me about any one of them for more detail.`;
+    return de
+      ? `Pranav hat mehrere echte Projekte umgesetzt:\n${list}\n\nFragen Sie mich gerne nach Details zu einem davon.`
+      : `Pranav has built several real-world projects:\n${list}\n\nAsk me about any one of them for more detail.`;
   }
 
-  if (/tech|stack|skill|know|language/.test(m)) {
-    const list = skills.map((g) => `${g.category}: ${g.items.join(", ")}`).join("\n");
-    return `Pranav's tech stack:\n${list}`;
+  if (/tech|stack|skill|know|kennt|language|sprache|python/.test(m)) {
+    const list = skills
+      .map((g) => `${(de && g.category_de) || g.category}: ${g.items.join(", ")}`)
+      .join("\n");
+    return de ? `Pranavs Tech-Stack:\n${list}` : `Pranav's tech stack:\n${list}`;
   }
 
-  if (/hire|why should/.test(m)) {
-    return `Pranav is a full-stack developer currently pursuing an M.Sc. in Web Engineering at TU Chemnitz, with hands-on experience shipping production features (React, Next.js, Laravel, CodeIgniter) during a real internship at Ace 360 Degree. He's comfortable modernizing legacy systems, owns projects end-to-end, and is actively based in Germany and looking for a Working Student or internship role — ready to contribute from day one.`;
+  if (/hire|why should|einstell|warum/.test(m)) {
+    return de
+      ? "Pranav ist Full-Stack-Entwickler und studiert Web Engineering (M.Sc.) in Deutschland. Im Praktikum bei Ace 360 Degree hat er produktive Features umgesetzt (React, Next.js, Laravel, CodeIgniter) und auch mit Python gearbeitet. Er modernisiert gerne bestehende Systeme, übernimmt Projekte von Anfang bis Ende und sucht eine Werkstudentenstelle oder ein Praktikum in Deutschland oder Europa — bereit, vom ersten Tag an beizutragen."
+      : "Pranav is a full-stack developer pursuing an M.Sc. in Web Engineering in Germany, with hands-on experience shipping production features (React, Next.js, Laravel, CodeIgniter) and working with Python during his internship at Ace 360 Degree. He's comfortable modernizing legacy systems, owns projects end-to-end, and is looking for a Working Student or internship role in Germany or Europe — ready to contribute from day one.";
   }
 
-  if (/intern|experience|work/.test(m)) {
+  if (/intern|praktik|experience|erfahrung|work|arbeit/.test(m)) {
     const e = experience[0];
-    return `${e.role} at ${e.company} (${e.location}), ${e.period}:\n${e.bullets
+    const bullets = (de && e.bullets_de) || e.bullets;
+    return `${(de && e.role_de) || e.role} — ${e.company} (${(de && e.location_de) || e.location}), ${(de && e.period_de) || e.period}:\n${bullets
       .map((b) => `• ${b}`)
       .join("\n")}`;
   }
 
-  if (/educat|degree|study|university|chemnitz/.test(m)) {
-    return education.map((e) => `• ${e.degree} — ${e.institution} (${e.period})`).join("\n");
+  if (/educat|ausbildung|degree|abschluss|study|studi|university|uni/.test(m)) {
+    return education
+      .map(
+        (e) =>
+          `• ${(de && e.degree_de) || e.degree} — ${(de && e.institution_de) || e.institution} (${(de && e.period_de) || e.period})`
+      )
+      .join("\n");
   }
 
-  if (/contact|reach|email|phone/.test(m)) {
-    return `You can reach Pranav at ${profile.email} or via the contact page on this site.`;
+  if (/contact|kontakt|reach|email|phone|telefon/.test(m)) {
+    return de
+      ? `Sie erreichen Pranav unter ${profile.email} oder über die Kontaktseite dieser Website.`
+      : `You can reach Pranav at ${profile.email} or via the contact page on this site.`;
   }
 
-  return profile.about;
+  return de ? profile.about_de : profile.about;
 }
 
 async function callAnthropic(messages: ChatMessage[]): Promise<string | null> {
@@ -191,18 +209,21 @@ export async function POST(req: Request) {
     const messages: ChatMessage[] = Array.isArray(body?.messages)
       ? body.messages
       : [];
+    const lang: "de" | "en" = body?.lang === "en" ? "en" : "de";
 
     const lastUserMessage =
       [...messages].reverse().find((m) => m.role === "user")?.content ?? "";
 
     if (!lastUserMessage.trim()) {
-      return NextResponse.json({ reply: "Ask me anything about Pranav!" });
+      return NextResponse.json({
+        reply: lang === "de" ? "Fragen Sie mich alles über Pranav!" : "Ask me anything about Pranav!",
+      });
     }
 
     const reply =
       (await callAnthropic(messages)) ??
       (await callOpenAI(messages)) ??
-      mockAnswer(lastUserMessage);
+      mockAnswer(lastUserMessage, lang);
 
     return NextResponse.json({ reply });
   } catch {

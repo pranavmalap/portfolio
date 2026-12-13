@@ -1,8 +1,11 @@
 "use client";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { useLang } from "@/i18n/LanguageProvider";
 
 export default function ContactInto({ onComplete }) {
+  const { t } = useLang();
+  const lines = t("intro.contact").split("|");
   const containerRef = useRef();
 
   useEffect(() => {
@@ -49,10 +52,10 @@ export default function ContactInto({ onComplete }) {
       className="h-dvh bg-[var(--theme-primary)] flex flex-col items-center justify-center space-y-3 px-6 text-center sm:space-y-4"
     >
       <div className="intro-line text-4xl text-white font-bold sm:text-5xl md:text-6xl lg:text-7xl">
-        Let&apos;s Talk
+        {lines[0]}
       </div>
       <div className="intro-line text-4xl text-[var(--accent-text)] font-bold sm:text-5xl md:text-6xl lg:text-7xl">
-        I&apos;d Love to Hear From You
+        {lines[1]}
       </div>
     </div>
   );

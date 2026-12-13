@@ -10,10 +10,12 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { profile } from "@/data/profile";
+import { useLang, pick } from "@/i18n/LanguageProvider";
 
 export default function ContactPage() {
   const [showContent, setShowContent] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const { lang, t } = useLang();
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -21,7 +23,7 @@ export default function ContactPage() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${form.name}`);
+    const subject = encodeURIComponent(`${t("contact.subject")} ${form.name}`);
     const body = encodeURIComponent(
       `${form.message}\n\n— ${form.name} (${form.email})`
     );
@@ -35,11 +37,10 @@ export default function ContactPage() {
       {showContent && (
         <div className="section-container py-14 sm:py-20 md:py-24">
           <h1 className="font-heading text-4xl font-bold text-white">
-            Get in Touch
+            {t("contact.title")}
           </h1>
           <p className="mt-4 max-w-xl text-[var(--text-secondary)]">
-            Open to Working Student roles, internships, and junior developer
-            positions in Germany. Feel free to reach out.
+            {t("contact.pageSub")}
           </p>
 
           <div className="mt-12 grid gap-10 md:grid-cols-2">
@@ -71,7 +72,7 @@ export default function ContactPage() {
                   className="h-5 w-5 shrink-0 text-[var(--accent-text)]"
                 />
                 <span className="min-w-0 break-words text-sm text-white">
-                  {profile.location}
+                  {pick(profile, "location", lang)}
                 </span>
               </div>
               <div className="card flex items-center gap-6 p-5">
@@ -99,7 +100,7 @@ export default function ContactPage() {
             <form onSubmit={handleSubmit} className="card space-y-4 p-6">
               <div>
                 <label className="text-sm text-[var(--text-secondary)]">
-                  Name
+                  {t("contact.name")}
                 </label>
                 <input
                   required
@@ -111,7 +112,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <label className="text-sm text-[var(--text-secondary)]">
-                  Email
+                  {t("contact.emailLabel")}
                 </label>
                 <input
                   required
@@ -124,7 +125,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <label className="text-sm text-[var(--text-secondary)]">
-                  Message
+                  {t("contact.message")}
                 </label>
                 <textarea
                   required
@@ -136,7 +137,7 @@ export default function ContactPage() {
                 />
               </div>
               <button type="submit" className="btn-primary w-full justify-center">
-                Send Message
+                {t("contact.send")}
                 <FontAwesomeIcon icon={faPaperPlane} className="h-3.5 w-3.5" />
               </button>
             </form>

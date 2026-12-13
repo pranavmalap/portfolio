@@ -1,8 +1,11 @@
 "use client";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { useLang } from "@/i18n/LanguageProvider";
 
 export default function EducationIntro({ onComplete }) {
+  const { t } = useLang();
+  const lines = t("intro.education").split("|");
   const containerRef = useRef();
 
   useEffect(() => {
@@ -37,13 +40,13 @@ export default function EducationIntro({ onComplete }) {
       className="hero-glow h-dvh bg-[var(--theme-primary)] flex flex-col items-center justify-center space-y-3 px-6 text-center sm:space-y-4"
     >
       <div className="intro-line font-heading text-4xl font-black tracking-tight sm:text-5xl md:text-6xl lg:text-7xl text-[var(--text-secondary)]">
-        Learning Never Stops,
+        {lines[0]}
       </div>
       <div className="intro-line font-heading text-4xl font-black tracking-tight sm:text-5xl md:text-6xl lg:text-7xl text-white">
-        It Just Graduates.
+        {lines[1]}
       </div>
       <div className="intro-line font-heading text-4xl font-black tracking-tight sm:text-5xl md:text-6xl lg:text-7xl gradient-text">
-        Here&apos;s Where It Began.
+        {lines[2]}
       </div>
     </div>
   );

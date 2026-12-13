@@ -8,8 +8,8 @@ export default function BotAvatar({ className = "h-8 w-8" }: { className?: strin
     >
       <defs>
         <linearGradient id="botGradient" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#3B0A6B" />
-          <stop offset="100%" stopColor="#00E5FF" />
+          <stop offset="0%" stopColor="#F5B83D" />
+          <stop offset="100%" stopColor="#D97706" />
         </linearGradient>
       </defs>
 
@@ -23,13 +23,13 @@ export default function BotAvatar({ className = "h-8 w-8" }: { className?: strin
       <rect x="13" y="15" width="22" height="17" rx="6" fill="#ffffff" />
 
       {/* eyes */}
-      <circle cx="19.5" cy="23.5" r="2.4" fill="#3B0A6B" />
-      <circle cx="28.5" cy="23.5" r="2.4" fill="#3B0A6B" />
+      <circle cx="19.5" cy="23.5" r="2.4" fill="#1C1C1A" />
+      <circle cx="28.5" cy="23.5" r="2.4" fill="#1C1C1A" />
 
       {/* smile */}
       <path
         d="M19 27.5c1.4 1.4 3 2 5 2s3.6-.6 5-2"
-        stroke="#3B0A6B"
+        stroke="#1C1C1A"
         strokeWidth="1.6"
         strokeLinecap="round"
         fill="none"
