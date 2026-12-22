@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/demo",
+      "destination": "https://youtu.be/HB7sb4Ja8d8",
+      "permanent": false
+    }
+  ]
+}
